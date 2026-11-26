@@ -1,6 +1,6 @@
 # AdCar (nome de trabalho)
 
-Criador de anúncios de veículos para Android, 100% offline, com ocultação automática de placas. Plano vigente: [`PlateOff-MVP-v1.3.md`](PlateOff-MVP-v1.3.md) (v1.2 mantido como histórico). Pacote/applicationId ainda `br.app.king.plateoff`.
+Criador de anúncios de veículos para Android, 100% offline, com ocultação automática de placas. Plano vigente: [`PlateOff-MVP-v1.3.md`](PlateOff-MVP-v1.3.md) (v1.2 mantido como histórico). applicationId `br.app.king.adcar`; pacote do código `br.app.king.plateoff`.
 
 ## Build
 
@@ -28,6 +28,7 @@ Criador de anúncios de veículos para Android, 100% offline, com ocultação au
 | 6. Texto do anúncio (`core/copy`): título + descrição gerados dos dados em pt/en/es (idioma independente do app, moeda e números no formato do idioma), editáveis, copiar título/descrição/tudo; enquanto não editado acompanha os dados, edições ficam no rascunho; regenerar com confirmação | Feito; 7 testes unitários; testado no emulador em pt-BR e em 320 dp/fonte 200%/es |
 | 7. Exportação do pacote (`feature/export`): uma imagem por formato escolhido + fotos do anúncio com placas ocultas (opcional), JPEG sem EXIF com nomes neutros em ordem; salvar tudo na galeria (sem duplicar) ou compartilhar tudo de uma vez com o texto (também copiado) | Feito; 2 testes unitários; teste instrumentado do pacote (todos os formatos e fotos, sem placa, sem EXIF, nenhum original copiado); testado no emulador (galeria, seletor de compartilhamento, 320 dp/fonte 200%/es) |
 | 7b. Capa do anúncio: **foto escolhida** (padrão; tocar na miniatura na exportação ou “Tornar capa” no menu da foto; a escolha fica em `coverPhotoId` e o roteiro guiado não a desloca) ou **arte do AdCar** opcional em 1600×1200 como 1ª imagem do pacote — com preço e dados (Mosaico) ou só fotos (composição 1 grande + 2) | Feito; 1 teste unitário (capa fixa, JSON); teste instrumentado (arte em 1º, 1600×1200, sem vazar placa, alternância foto/arte); testado no emulador |
+| 9. Robustez e loja (parcial): release minificado validado com LiteRT; permissões injetadas pelo LiteRT/Play Asset Delivery/WorkManager removidas (só câmera fica); 10 fotos de 12 MP sem OOM; foto corrompida não derruba a exportação e é recusada na importação; estado sobrevive à morte do processo; AAB gerado; ficha, Segurança dos dados, política de privacidade e checklist em `docs/store/` | 2 testes instrumentados novos (`LargeListingTest`, `OfflineGuardTest`). Bloqueios para o Play: modelo treinado, `applicationId`, chave de upload, política publicada (ver `docs/store/CHECKLIST.md`) |
 
 Ferramenta rápida “Ocultar placas de uma foto” (fluxo anterior) continua disponível pela tela inicial.
 

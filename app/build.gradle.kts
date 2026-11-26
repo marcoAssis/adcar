@@ -6,8 +6,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Provisório (plano 1.2, seção 2): o applicationId definitivo só depois de aprovado; nunca muda após publicado.
+// namespace = pacote do código (R, classes); applicationId = identidade na loja: nunca muda depois do 1º upload.
 val appPackage = "br.app.king.plateoff"
+val storeId = "br.app.king.adcar"
 
 android {
     namespace = appPackage
@@ -22,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = appPackage
+        applicationId = storeId
         minSdk = 26
         targetSdk = 36
         versionCode = 1

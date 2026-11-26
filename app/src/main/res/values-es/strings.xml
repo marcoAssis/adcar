@@ -315,4 +315,5 @@
     <string name="cover_art_info">Incluir precio y datos</string>
     <string name="cover_art_photos_only">Solo fotos</string>
     <string name="cover_art_hint">El arte va como 1.ª imagen; las fotos siguen limpias.</string>
+    <plurals name="export_unreadable"><item quantity="one">%1$d foto no se pudo leer y quedó fuera.</item><item quantity="many">%1$d fotos no se pudieron leer y quedaron fuera.</item><item quantity="other">%1$d fotos no se pudieron leer y quedaron fuera.</item></plurals>
 </resources>

@@ -132,6 +132,12 @@ fun ExportScreen(onBack: () -> Unit, onEditText: () -> Unit, onMakeFullAd: () ->
                     )
                 }
 
+                if (state.unreadablePhotos > 0) {
+                    Text(
+                        pluralStringResource(R.plurals.export_unreadable, state.unreadablePhotos, state.unreadablePhotos),
+                        color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 8.dp),
+                    )
+                }
                 CoverSection(state, vm)
 
                 SectionTitle(stringResource(R.string.export_images))

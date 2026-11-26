@@ -316,4 +316,5 @@
     <string name="cover_art_info">Include price and details</string>
     <string name="cover_art_photos_only">Photos only</string>
     <string name="cover_art_hint">The art goes in as the first image; the photos stay clean.</string>
+    <plurals name="export_unreadable"><item quantity="one">%1$d photo couldn\'t be read and was left out.</item><item quantity="other">%1$d photos couldn\'t be read and were left out.</item></plurals>
 </resources>

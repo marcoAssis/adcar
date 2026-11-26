@@ -83,8 +83,16 @@ class PhotosViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
             val resolver = getApplication<Application>().contentResolver
             for (uri in uris) {
                 val result = runCatching { resolver.openInputStream(uri)?.use { repository.importPhoto(listingId, it) } }
-                if (result.isFailure) failed++
-                else if (result.getOrNull() == null) { full = true; break }
+                val listing = result.getOrNull()
+                when {
+                    result.isFailure -> failed++
+                    listing == null -> { full = true; break }
+                    // Arquivo que não é imagem legível (corrompido, formato não suportado): recusa já na entrada.
+                    !isReadableImage(repository.photoFile(listingId, listing.photos.last())) -> {
+                        repository.removePhoto(listingId, listing.photos.last().id)
+                        failed++
+                    }
+                }
             }
         }
         refresh().join()
@@ -112,5 +120,11 @@ class PhotosViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
 
     private fun mutate(block: () -> Listing?) = viewModelScope.launch {
         withContext(Dispatchers.IO) { block() }?.let { _listing.value = it }
+    }
+
+    private fun isReadableImage(file: File): Boolean {
+        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeFile(file.path, o)
+        return o.outWidth > 0 && o.outHeight > 0
     }
 }

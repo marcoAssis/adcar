@@ -44,6 +44,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -337,7 +338,8 @@ private fun ActionBar(enabled: Boolean, onSave: () -> Unit, onShare: () -> Unit)
                 Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text(stringResource(R.string.save), maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 6.dp))
             }
-            FilledTonalButton(onClick = onShare, enabled = enabled, contentPadding = padding, modifier = Modifier.weight(1f)) {
+            // Ação secundária em contorno (menta do Brand Kit é só para destaque pontual).
+            OutlinedButton(onClick = onShare, enabled = enabled, contentPadding = padding, modifier = Modifier.weight(1f)) {
                 Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text(stringResource(R.string.share), maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 6.dp))
             }

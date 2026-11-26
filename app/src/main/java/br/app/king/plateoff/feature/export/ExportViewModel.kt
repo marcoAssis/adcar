@@ -73,6 +73,8 @@ data class ExportState(
     val coverArtInfo: Boolean = true,
     /** Foto que é a capa (1ª do anúncio). */
     val coverPhotoId: String? = null,
+    /** Fotos que não puderam ser lidas (arquivo corrompido) e ficaram fora do pacote. */
+    val unreadablePhotos: Int = 0,
 ) {
     val alreadySaved get() = selected.isNotEmpty() && selected.all { it.file in savedFiles }
     val generating get() = loading || images.size < total
@@ -165,7 +167,7 @@ class ExportViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
         _state.update {
             it.copy(
                 loading = false, total = formats.size + coverCount + listing.photos.size, photoCount = listing.photos.size,
-                coverMode = listing.coverMode, coverArtInfo = listing.coverArtInfo, coverPhotoId = listing.cover?.id,
+                coverMode = listing.coverMode, coverArtInfo = listing.coverArtInfo, coverPhotoId = listing.cover?.id, unreadablePhotos = 0,
                 hasNotes = listing.photos.any { p -> p.notes.isNotEmpty() },
                 text = if (photosOnly) AdCopy("", "") else AdCopyResources.current(app, listing), photosOnly = photosOnly,
             )
@@ -219,8 +221,9 @@ class ExportViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
         // Fotos do anúncio, mascaradas, no tamanho de exportação configurado. Uma por vez (memória).
         val maxSide = photoMaxSide()
         for ((i, photo) in listing.photos.withIndex()) {
-            val file = File(dir, Exporter.packageName(brand, now, index++, "photo"))
-            val image = withContext(Dispatchers.IO) {
+            val file = File(dir, Exporter.packageName(brand, now, index, "photo"))
+            // Uma foto ilegível (arquivo corrompido) fica de fora; as outras seguem.
+            val image = runCatching { withContext(Dispatchers.IO) {
                 val bmp = TemplatePhotos.loadMasked(repository, listing, photo, maxSide)
                 // Destaques por cima da foto já mascarada, só se o usuário quiser.
                 if (_state.value.showNotes) NoteRenderer.draw(bmp, photo.notes)
@@ -228,7 +231,16 @@ class ExportViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
                     JpegWriter.write(bmp, file, JPEG_QUALITY)
                     PackageImage(file, ImageKind.PHOTO, (i + 1).toString(), scaled(bmp), photoId = photo.id)
                 } finally { bmp.recycle() }
+            } }.getOrElse { e ->
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                file.delete()
+                null
             }
+            if (image == null) {
+                _state.update { it.copy(total = it.total - 1, unreadablePhotos = it.unreadablePhotos + 1) }
+                continue
+            }
+            index++
             _state.update { it.copy(images = it.images + image) }
         }
     }
