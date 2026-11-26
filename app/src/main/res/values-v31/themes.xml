@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash do sistema (Android 12+): fundo cobalto e símbolo branco do launcher adaptativo; sem espera artificial. -->
+    <style name="Theme.PlateOff" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/adcar_cobalt</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/adcar_launcher_foreground</item>
+    </style>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adcar_guide_front_left_title">Front-left ¾</string>
+    <string name="adcar_guide_front_left_hint">Stand at about 45° to the front, on the vehicle’s left side.</string>
+    <string name="adcar_guide_front_title">Front</string>
+    <string name="adcar_guide_front_hint">Photograph straight on, centering the entire car.</string>
+    <string name="adcar_guide_front_right_title">Front-right ¾</string>
+    <string name="adcar_guide_front_right_hint">Stand at about 45° to the front, on the vehicle’s right side.</string>
+    <string name="adcar_guide_side_right_title">Right side</string>
+    <string name="adcar_guide_side_right_hint">Show the entire right side without cropping the front or rear.</string>
+    <string name="adcar_guide_rear_right_title">Rear-right ¾</string>
+    <string name="adcar_guide_rear_right_hint">Stand at about 45° to the rear, on the vehicle’s right side.</string>
+    <string name="adcar_guide_rear_title">Rear</string>
+    <string name="adcar_guide_rear_hint">Photograph straight from the rear, centering the entire vehicle.</string>
+    <string name="adcar_guide_rear_left_title">Rear-left ¾</string>
+    <string name="adcar_guide_rear_left_hint">Stand at about 45° to the rear, on the vehicle’s left side.</string>
+    <string name="adcar_guide_side_left_title">Left side</string>
+    <string name="adcar_guide_side_left_hint">Show the entire left side without cropping the front or rear.</string>
+    <string name="adcar_guide_dashboard_title">Dashboard</string>
+    <string name="adcar_guide_dashboard_hint">Show the steering wheel, instrument cluster and center display.</string>
+    <string name="adcar_guide_front_seats_title">Front seats</string>
+    <string name="adcar_guide_front_seats_hint">Open a door to show both front seats and trim.</string>
+    <string name="adcar_guide_rear_seats_title">Rear seats</string>
+    <string name="adcar_guide_rear_seats_hint">Open a rear door to show the entire rear bench.</string>
+    <string name="adcar_guide_trunk_title">Trunk / boot</string>
+    <string name="adcar_guide_trunk_hint">Open the trunk and show the cargo space.</string>
+</resources>

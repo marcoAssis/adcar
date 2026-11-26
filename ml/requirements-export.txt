@@ -1,0 +1,4 @@
+# Exportação PyTorch -> LiteRT (.tflite) e avaliação do .tflite.
+-r requirements-train.txt
+litert-torch==0.10.*
+ai-edge-litert

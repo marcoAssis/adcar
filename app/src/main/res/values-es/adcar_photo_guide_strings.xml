@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adcar_guide_front_left_title">Frontal ¾ izquierdo</string>
+    <string name="adcar_guide_front_left_hint">Ubícate a unos 45° del frente del vehículo, por el lado izquierdo.</string>
+    <string name="adcar_guide_front_title">Frente</string>
+    <string name="adcar_guide_front_hint">Fotografía de frente, centrando todo el auto.</string>
+    <string name="adcar_guide_front_right_title">Frontal ¾ derecho</string>
+    <string name="adcar_guide_front_right_hint">Ubícate a unos 45° del frente, por el lado derecho.</string>
+    <string name="adcar_guide_side_right_title">Lateral derecho</string>
+    <string name="adcar_guide_side_right_hint">Muestra todo el lateral derecho, sin cortar el frente ni la trasera.</string>
+    <string name="adcar_guide_rear_right_title">Trasera ¾ derecha</string>
+    <string name="adcar_guide_rear_right_hint">Ubícate a unos 45° de la trasera, por el lado derecho.</string>
+    <string name="adcar_guide_rear_title">Trasera</string>
+    <string name="adcar_guide_rear_hint">Fotografía desde atrás, centrando todo el vehículo.</string>
+    <string name="adcar_guide_rear_left_title">Trasera ¾ izquierda</string>
+    <string name="adcar_guide_rear_left_hint">Ubícate a unos 45° de la trasera, por el lado izquierdo.</string>
+    <string name="adcar_guide_side_left_title">Lateral izquierdo</string>
+    <string name="adcar_guide_side_left_hint">Muestra todo el lateral izquierdo, sin cortar el frente ni la trasera.</string>
+    <string name="adcar_guide_dashboard_title">Tablero</string>
+    <string name="adcar_guide_dashboard_hint">Muestra volante, tablero de instrumentos y pantalla multimedia.</string>
+    <string name="adcar_guide_front_seats_title">Asientos delanteros</string>
+    <string name="adcar_guide_front_seats_hint">Abre una puerta y muestra los dos asientos delanteros y las terminaciones.</string>
+    <string name="adcar_guide_rear_seats_title">Asientos traseros</string>
+    <string name="adcar_guide_rear_seats_hint">Abre una puerta trasera y muestra todo el asiento trasero.</string>
+    <string name="adcar_guide_trunk_title">Maletero</string>
+    <string name="adcar_guide_trunk_hint">Abre el maletero y muestra el espacio interior.</string>
+</resources>

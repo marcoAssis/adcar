@@ -1,0 +1,8 @@
+# Treino (Colab/GPU). torch < 2.15 por compatibilidade com litert-torch na exportação.
+torch>=2.4,<2.15
+torchvision
+numpy
+opencv-python-headless
+pillow
+requests
+tqdm

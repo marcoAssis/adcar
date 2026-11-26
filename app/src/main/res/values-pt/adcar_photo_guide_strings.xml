@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adcar_guide_front_left_title">Dianteira ¾ esquerda</string>
+    <string name="adcar_guide_front_left_hint">Posicione-se a cerca de 45° da frente do veículo, pelo lado esquerdo.</string>
+    <string name="adcar_guide_front_title">Frente</string>
+    <string name="adcar_guide_front_hint">Fotografe de frente, centralizando o carro inteiro.</string>
+    <string name="adcar_guide_front_right_title">Dianteira ¾ direita</string>
+    <string name="adcar_guide_front_right_hint">Posicione-se a cerca de 45° da frente, pelo lado direito.</string>
+    <string name="adcar_guide_side_right_title">Lateral direita</string>
+    <string name="adcar_guide_side_right_hint">Mostre toda a lateral direita, sem cortar a frente ou a traseira.</string>
+    <string name="adcar_guide_rear_right_title">Traseira ¾ direita</string>
+    <string name="adcar_guide_rear_right_hint">Posicione-se a cerca de 45° da traseira, pelo lado direito.</string>
+    <string name="adcar_guide_rear_title">Traseira</string>
+    <string name="adcar_guide_rear_hint">Fotografe de trás, centralizando o veículo inteiro.</string>
+    <string name="adcar_guide_rear_left_title">Traseira ¾ esquerda</string>
+    <string name="adcar_guide_rear_left_hint">Posicione-se a cerca de 45° da traseira, pelo lado esquerdo.</string>
+    <string name="adcar_guide_side_left_title">Lateral esquerda</string>
+    <string name="adcar_guide_side_left_hint">Mostre toda a lateral esquerda, sem cortar a frente ou a traseira.</string>
+    <string name="adcar_guide_dashboard_title">Painel</string>
+    <string name="adcar_guide_dashboard_hint">Mostre volante, painel de instrumentos e central multimídia.</string>
+    <string name="adcar_guide_front_seats_title">Bancos dianteiros</string>
+    <string name="adcar_guide_front_seats_hint">Abra uma porta e mostre os dois bancos dianteiros e o acabamento.</string>
+    <string name="adcar_guide_rear_seats_title">Bancos traseiros</string>
+    <string name="adcar_guide_rear_seats_hint">Abra uma porta traseira e mostre o banco traseiro inteiro.</string>
+    <string name="adcar_guide_trunk_title">Porta-malas</string>
+    <string name="adcar_guide_trunk_hint">Abra o porta-malas e mostre o espaço interno.</string>
+</resources>

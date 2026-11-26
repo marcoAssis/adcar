@@ -1,0 +1,6 @@
+.venv/
+data/
+runs/
+export/smoke/
+__pycache__/
+*.zip

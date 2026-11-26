@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_permission_title">Acesso à câmera</string>
+    <string name="camera_permission_body">O %1$s usa a câmera para fotografar veículos. As fotos ficam no seu aparelho. Você também pode escolher fotos da galeria.</string>
+    <string name="camera_permission_grant">Permitir câmera</string>
+    <string name="open_settings">Abrir configurações</string>
+    <string name="open_gallery">Escolher da galeria</string>
+    <string name="camera_error">Não foi possível iniciar a câmera.</string>
+    <string name="capture">Tirar foto</string>
+    <string name="capture_failed">Não foi possível tirar a foto. Tente de novo.</string>
+    <string name="flash_on">Flash ligado</string>
+    <string name="flash_off">Flash desligado</string>
+    <string name="gallery">Galeria</string>
+
+    <string name="back">Voltar</string>
+    <string name="detecting">Procurando placas…</string>
+    <string name="detection_unavailable">A detecção automática ainda não está disponível nesta versão de desenvolvimento. Marque as placas manualmente.</string>
+    <string name="detection_failed">A detecção automática falhou. Marque as placas manualmente.</string>
+    <string name="detection_none">Nenhuma placa encontrada. Adicione uma máscara manualmente, se precisar.</string>
+    <plurals name="detection_found">
+        <item quantity="one">%1$d placa ocultada.</item>
+        <item quantity="many">%1$d placas ocultadas.</item>
+        <item quantity="other">%1$d placas ocultadas.</item>
+    </plurals>
+    <string name="image_load_failed">Não foi possível abrir esta imagem.</string>
+
+    <string name="add_mask">Adicionar máscara</string>
+    <string name="delete_mask">Excluir máscara</string>
+    <string name="undo">Desfazer</string>
+    <string name="redo">Refazer</string>
+    <string name="compare_original">Segure para ver o original</string>
+    <string name="rotation">Rotação</string>
+    <string name="style_solid">Tarja</string>
+    <string name="style_pixelate">Pixelizar</string>
+    <string name="style_blur">Desfocar</string>
+
+    <string name="review_warning">Confira se todas as placas estão ocultas.</string>
+    <string name="save">Salvar</string>
+    <string name="share">Compartilhar</string>
+    <string name="new_photo">Nova foto</string>
+    <string name="exporting">Exportando…</string>
+    <string name="saved">Salva na galeria.</string>
+    <string name="export_failed">Não foi possível exportar a imagem.</string>
+    <string name="share_chooser">Compartilhar foto</string>
+    <string name="resolution_reduced">Imagem reduzida para %1$d px no lado maior.</string>
+    <string name="storage_permission_needed">Nesta versão do Android, salvar exige a permissão de armazenamento.</string>
+
+    <string name="no_masks_title">Nenhuma placa ocultada</string>
+    <string name="no_masks_body">Esta foto não tem máscaras. Exportar mesmo assim?</string>
+    <string name="export_anyway">Exportar mesmo assim</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="settings">Configurações</string>
+    <string name="settings_default_style">Estilo padrão da máscara</string>
+    <string name="settings_export_size">Tamanho da exportação</string>
+    <string name="export_compact">Compacto (até 2048 px)</string>
+    <string name="export_standard">Padrão (até 4096 px)</string>
+    <string name="export_original">Original (quando a memória permitir)</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">O %1$s segue o idioma do sistema.</string>
+    <string name="settings_language_open">Alterar idioma do app</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="privacy_body">As fotos são processadas só neste aparelho. O %1$s não tem cadastro, não envia imagens e não pede sua localização. As capturas ficam no armazenamento privado do app e são apagadas depois do uso.</string>
+    <string name="privacy_assistive">A detecção automática é uma ajuda, não uma garantia. Confira sempre se todas as placas estão ocultas antes de compartilhar.</string>
+    <string name="settings_about">Sobre</string>
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_model_none">Modelo de detecção de placas: não incluído nesta versão.</string>
+    <string name="about_model">Modelo de detecção de placas: %1$s</string>
+    <string name="about_licenses">Licenças de código aberto</string>
+    <string name="licenses_body">AndroidX (Core, Activity, Lifecycle, Navigation, Compose, CameraX, ExifInterface, DataStore), Kotlin e kotlinx.coroutines, LiteRT — Apache License 2.0. Detector de placas: arquitetura YOLOX (Megvii, Apache License 2.0), treinado com Open Images V7 (anotações CC BY 4.0, imagens CC BY 2.0).</string>
+    <string name="discard_title">Descartar esta foto?</string>
+    <string name="discard_body">Ela não foi salva nem compartilhada desde a última alteração. Se sair, ela será apagada.</string>
+    <string name="discard_confirm">Descartar</string>
+    <string name="keep_editing">Continuar editando</string>
+    <string name="dismiss">Fechar aviso</string>
+
+    <string name="close">Fechar</string>
+    <string name="listings_title">Meus anúncios</string>
+    <string name="new_listing">Novo anúncio</string>
+    <string name="listings_empty_title">Crie seu primeiro anúncio</string>
+    <string name="listings_empty_body">Tire ou importe fotos, oculte as placas automaticamente e receba imagens e texto prontos para publicar.</string>
+    <string name="listing_untitled">Anúncio sem título</string>
+    <string name="listing_options">Opções do anúncio</string>
+    <string name="delete_listing">Excluir anúncio</string>
+    <string name="delete_listing_title">Excluir este anúncio?</string>
+    <string name="delete_listing_body">Fotos, máscaras e dados dele serão apagados deste aparelho.</string>
+    <string name="delete">Excluir</string>
+    <string name="quick_blur">Ocultar placas de uma foto</string>
+    <string name="photos_title">Fotos</string>
+    <string name="cover">Capa</string>
+    <string name="make_cover">Usar como capa</string>
+    <string name="move_earlier">Mover para antes</string>
+    <string name="move_later">Mover para depois</string>
+    <string name="delete_photo">Excluir foto</string>
+    <string name="photo_options">Opções da foto</string>
+    <string name="camera">Câmera</string>
+    <string name="continue_action">Continuar</string>
+    <string name="photos_full">Este anúncio já tem %1$d fotos.</string>
+    <string name="import_failed_some">Algumas fotos não puderam ser importadas.</string>
+    <string name="done_count">Concluir (%1$d)</string>
+    <plurals name="photo_count"><item quantity="one">%1$d foto</item><item quantity="many">%1$d fotos</item><item quantity="other">%1$d fotos</item></plurals>
+    <string name="photos_full_short">Limite de fotos atingido.</string>
+    <string name="just_now">agora mesmo</string>
+    <string name="done">Concluir</string>
+    <string name="review_title">Conferir placas</string>
+    <string name="review_hint">Toque numa foto para conferir ou ajustar as máscaras.</string>
+    <string name="status_analyzing">Analisando…</string>
+    <string name="status_none">Nenhuma placa</string>
+    <string name="status_manual">Revise manualmente</string>
+    <string name="status_failed">Falha na detecção</string>
+    <string name="status_reviewed">Conferida</string>
+    <string name="analyzing_progress">Procurando placas… %1$d/%2$d</string>
+    <plurals name="masks_count"><item quantity="one">%1$d placa oculta</item><item quantity="many">%1$d placas ocultas</item><item quantity="other">%1$d placas ocultas</item></plurals>
+    <string name="details_title">Dados do veículo</string>
+    <string name="vehicle_type">Tipo</string>
+    <string name="type_car">Carro</string>
+    <string name="type_motorcycle">Moto</string>
+    <string name="type_truck">Caminhão</string>
+    <string name="type_van">Van / utilitário</string>
+    <string name="field_make">Marca</string>
+    <string name="field_model">Modelo</string>
+    <string name="field_version">Versão</string>
+    <string name="field_year">Ano</string>
+    <string name="field_mileage">Quilometragem</string>
+    <string name="field_price">Preço</string>
+    <string name="field_city">Cidade</string>
+    <string name="field_contact">Telefone / WhatsApp</string>
+    <string name="field_notes">Observações</string>
+    <string name="highlights">Destaques</string>
+    <string name="add_highlight">Adicionar destaque</string>
+    <string name="add">Adicionar</string>
+    <string name="required">Obrigatório</string>
+    <string name="year_invalid">Informe um ano entre %1$d e %2$d</string>
+    <string name="currency">Moeda</string>
+    <string name="details_hint">Só o preço é obrigatório. O resto é opcional.</string>
+    <string name="remove_highlight">Remover %1$s</string>
+    <string name="settings_distance_unit">Unidade de distância</string>
+    <string name="unit_km">Quilômetros (km)</string>
+    <string name="unit_mi">Milhas (mi)</string>
+    <string-array name="highlights_car">
+        <item>Único dono</item>
+        <item>Revisões em dia</item>
+        <item>IPVA pago</item>
+        <item>Ar-condicionado</item>
+        <item>Câmbio automático</item>
+        <item>Direção elétrica</item>
+        <item>Multimídia</item>
+        <item>Pneus novos</item>
+        <item>Aceita troca</item>
+        <item>Financia</item>
+    </string-array>
+    <string-array name="highlights_motorcycle">
+        <item>Único dono</item>
+        <item>Revisões em dia</item>
+        <item>IPVA pago</item>
+        <item>Freio ABS</item>
+        <item>Partida elétrica</item>
+        <item>Baixa quilometragem</item>
+        <item>Pneus novos</item>
+        <item>Aceita troca</item>
+        <item>Financia</item>
+    </string-array>
+    <string-array name="highlights_truck">
+        <item>Revisões em dia</item>
+        <item>Pneus bons</item>
+        <item>Baú</item>
+        <item>Refrigerado</item>
+        <item>Pronto para trabalhar</item>
+        <item>Aceita troca</item>
+        <item>Financia</item>
+    </string-array>
+    <string-array name="highlights_van">
+        <item>Revisões em dia</item>
+        <item>Ar-condicionado</item>
+        <item>Bancos extras</item>
+        <item>Versão carga</item>
+        <item>Pneus novos</item>
+        <item>Aceita troca</item>
+        <item>Financia</item>
+    </string-array>
+    <string name="template_classic">Clássico</string>
+    <string name="template_price_tag">Etiqueta de preço</string>
+    <string name="template_collage">Colagem</string>
+    <string name="template_spec_sheet">Ficha técnica</string>
+    <string name="template_highlights">Destaques</string>
+    <string name="template_minimal">Minimalista</string>
+    <string name="compose_title">Escolha o visual</string>
+    <string name="template">Template</string>
+    <string name="color">Cor</string>
+    <string name="formats">Formatos</string>
+    <string name="contact_short">Contato</string>
+    <string name="format_required">Escolha pelo menos um formato.</string>
+    <string name="color_option">Cor %1$d</string>
+    <string name="adtext_title">Texto do anúncio</string>
+    <string name="adtext_language">Idioma do texto</string>
+    <string name="adtext_language_note">Destaques e observações ficam como você digitou.</string>
+    <string name="adtext_field_title">Título</string>
+    <string name="adtext_field_body">Descrição</string>
+    <string name="adtext_copy_title">Copiar título</string>
+    <string name="adtext_copy_body">Copiar descrição</string>
+    <string name="adtext_copy_all">Copiar tudo</string>
+    <string name="adtext_copied">Copiado</string>
+    <string name="adtext_edited">Editado por você. Mudanças nos dados do veículo não alteram este texto.</string>
+    <string name="adtext_restore">Gerar de novo a partir dos dados</string>
+    <string name="adtext_replace_title">Substituir o texto editado?</string>
+    <string name="adtext_replace_body">O texto será gerado de novo a partir dos dados do veículo e suas edições serão perdidas.</string>
+    <string name="adtext_replace_confirm">Substituir</string>
+    <string name="copy_for_sale">%1$s à venda</string>
+    <string name="copy_price">Preço: %1$s</string>
+    <string name="copy_year">Ano: %1$s</string>
+    <string name="copy_mileage">Quilometragem: %1$s</string>
+    <string name="copy_city">Local: %1$s</string>
+    <string name="copy_contact">Contato: %1$s</string>
+    <string name="copy_highlights">Destaques:</string>
+    <string name="export_title">Exportar anúncio</string>
+    <string name="export_done">Concluir</string>
+    <string name="export_generating">Gerando imagens… %1$d de %2$d</string>
+    <string name="export_images">Imagens</string>
+    <string name="export_edit_text">Editar texto</string>
+    <string name="export_share_note">Ao compartilhar, o texto do anúncio vai junto e também fica copiado, para colar na descrição.</string>
+    <string name="export_save_all">Salvar na galeria</string>
+    <string name="export_package_failed">Não foi possível gerar as imagens do anúncio.</string>
+    <string name="export_share_chooser">Compartilhar anúncio</string>
+    <plurals name="export_include_photos"><item quantity="one">Incluir a foto do anúncio (placa oculta)</item><item quantity="many">Incluir as %1$d fotos do anúncio (placas ocultas)</item><item quantity="other">Incluir as %1$d fotos do anúncio (placas ocultas)</item></plurals>
+    <plurals name="export_share_all"><item quantity="one">Compartilhar %1$d imagem</item><item quantity="many">Compartilhar %1$d imagens</item><item quantity="other">Compartilhar %1$d imagens</item></plurals>
+    <plurals name="export_saved"><item quantity="one">%1$d imagem salva na galeria.</item><item quantity="many">%1$d imagens salvas na galeria.</item><item quantity="other">%1$d imagens salvas na galeria.</item></plurals>
+    <string name="export_saved_all">Salvo na galeria</string>
+    <string name="create_listing">Criar anúncio</string>
+    <string name="create_listing_body">Fotos com placas ocultas, Story e texto do anúncio prontos em minutos.</string>
+    <string name="app_slogan">Fotografe. Crie. Anuncie.</string>
+    <string name="template_impact">Impacto</string>
+    <string name="template_mosaic">Mosaico</string>
+    <string name="template_editorial">Editorial</string>
+    <string name="export_photos_only_note">Fotos limpas, placas ocultas e numeradas na ordem. Escolha-as no app de anúncios que preferir.</string>
+    <string name="export_make_full_ad">Criar anúncio completo com estas fotos</string>
+    <string name="shortcut_story">Story</string>
+    <string name="shortcut_story_body">Arte 9:16 com fotos e preço</string>
+    <string name="shortcut_photos">Fotos para marketplace</string>
+    <string name="shortcut_photos_body">Fotos limpas, placas ocultas</string>
+    <string name="step_counter">Passo %1$d de %2$d</string>
+    <string name="step_next">Próximo</string>
+    <string name="step_skip">Pular</string>
+    <string name="step_back">Voltar</string>
+    <string name="step_finish">Escolher o visual</string>
+    <string name="step_optional">Opcional</string>
+    <string name="step_required">Obrigatório</string>
+    <string name="step_why">Por que isso importa</string>
+    <string name="step_preview">Como aparece no seu anúncio</string>
+    <string name="step_go_to">Ir para o passo %1$d: %2$s</string>
+    <string name="step_type_short">Tipo</string>
+    <string name="step_type_title">O que você vai anunciar?</string>
+    <string name="step_type_why">Define os destaques sugeridos e como o anúncio descreve o veículo.</string>
+    <string name="step_model_short">Modelo</string>
+    <string name="step_model_title">Marca, modelo e versão</string>
+    <string name="step_model_why">Vira o título do anúncio. Quem compra busca primeiro por marca e modelo, então escreva como está no documento.</string>
+    <string name="step_usage_short">Ano e km</string>
+    <string name="step_usage_title">Ano e quilometragem</string>
+    <string name="step_usage_why">São os filtros mais usados por compradores. Anúncios sem eles aparecem menos e recebem sempre as mesmas perguntas.</string>
+    <string name="step_price_short">Preço</string>
+    <string name="step_price_title">Qual é o preço?</string>
+    <string name="step_price_why">Preço visível atrai contatos sérios e aparece em destaque nas artes. É o único campo obrigatório.</string>
+    <string name="step_highlights_short">Destaques</string>
+    <string name="step_highlights_title">O que se destaca?</string>
+    <string name="step_highlights_why">Escolha de 3 a 5 diferenciais. Eles aparecem nas artes e no texto e destacam seu anúncio entre os parecidos.</string>
+    <string name="step_contact_short">Local e contato</string>
+    <string name="step_contact_title">Onde e como falar com você</string>
+    <string name="step_contact_why">A cidade aproxima compradores da região. Telefone e observações são opcionais e só aparecem se você preencher.</string>
+    <string name="step_price_needed">Informe o preço para continuar.</string>
+    <string name="field_state">Estado</string>
+    <string name="city_pick_state_first">Escolha o estado para ver as cidades</string>
+    <string name="city_free_text">Não está na lista? Pode digitar o nome.</string>
+    <string name="city_no_match">Nenhuma cidade com esse nome neste estado.</string>
+    <string name="angle_engine">Motor</string>
+    <string name="angle_engine_tip">Motor limpo, fotografado de cima.</string>
+    <string name="angle_cargo">Área de carga</string>
+    <string name="angle_cargo_tip">Portas de trás abertas, mostrando o espaço de carga.</string>
+    <string name="angle_details">Detalhes e pneus</string>
+    <string name="angle_details_tip">Pneus, rodas e o que valoriza o veículo — ou um desgaste que vale informar.</string>
+    <string name="notes_title">Destaques na foto</string>
+    <string name="notes_help">Toque no ponto da foto que quer destacar e escreva a especificação. É opcional.</string>
+    <string name="notes_why">Destaques mostram o que só a foto não conta: motor, revisões, pneus novos.</string>
+    <string name="notes_edit_title">Destaque</string>
+    <string name="notes_field">Texto do destaque</string>
+    <string name="notes_example">Ex.: %1$s</string>
+    <string name="notes_suggestions">Do que você já preencheu</string>
+    <string name="notes_limit">Até %1$d destaques por foto.</string>
+    <string name="photo_notes_menu">Destaques na foto</string>
+    <string name="export_show_notes">Mostrar destaques nas fotos</string>
+    <string name="note_example_engine">Motor 1.0 turbo, 116 cv</string>
+    <string name="note_example_dashboard">Revisões na concessionária</string>
+    <string name="note_example_details">Pneus novos</string>
+    <string name="note_example_interior">Bancos de couro</string>
+    <string name="note_example_trunk">Porta-malas de 470 L</string>
+    <string name="note_example_cargo">Baú de 12 m³</string>
+    <string name="note_example_default">Faróis de LED</string>
+    <string name="photos_limit">De %1$d a %2$d fotos por anúncio.</string>
+    <plurals name="photos_need_more"><item quantity="one">Falta %1$d foto para continuar</item><item quantity="many">Faltam %1$d fotos para continuar</item><item quantity="other">Faltam %1$d fotos para continuar</item></plurals>
+    <plurals name="photo_notes_count"><item quantity="one">%1$d destaque</item><item quantity="many">%1$d destaques</item><item quantity="other">%1$d destaques</item></plurals>
+    <string name="guide_title">Captura guiada</string>
+    <string name="guide_progress">%1$d de %2$d fotos</string>
+    <string name="guide_shoot">Fotografar</string>
+    <string name="guide_retake">Refazer foto</string>
+    <string name="guide_skip">Pular este ângulo</string>
+    <string name="guide_done_title">Fotos recomendadas prontas</string>
+    <string name="guide_done_body">Adicione outros ângulos só se ajudarem — fotos demais poluem o anúncio.</string>
+    <string name="guide_route">Fotos recomendadas</string>
+    <string name="guide_optional">Outros ângulos (opcional)</string>
+    <string name="guide_skipped">Pulado</string>
+    <string name="guide_done_badge">Feita</string>
+    <string name="guide_your_photos">Fotos do anúncio</string>
+    <string name="guide_why">Estas 6 fotos mostram o veículo inteiro sem poluir o anúncio: as diagonais mostram frente ou traseira e a lateral de uma vez.</string>
+    <string name="guide_extra">Foto extra</string>
+    <string name="cover_section">Capa do anúncio</string>
+    <string name="cover_photo">Foto</string>
+    <string name="cover_art">Arte do AdCar</string>
+    <string name="cover_photo_hint">Toque na foto que será a capa.</string>
+    <string name="cover_art_info">Incluir preço e dados</string>
+    <string name="cover_art_photos_only">Só fotos</string>
+    <string name="cover_art_hint">A arte entra como 1ª imagem; as fotos continuam limpas.</string>
+</resources>

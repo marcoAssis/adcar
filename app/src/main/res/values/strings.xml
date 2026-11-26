@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">AdCar</string>
+
+    <string name="camera_permission_title">Camera access</string>
+    <string name="camera_permission_body">%1$s uses the camera to photograph vehicles. Photos stay on your device. You can also pick photos from your gallery.</string>
+    <string name="camera_permission_grant">Allow camera</string>
+    <string name="open_settings">Open settings</string>
+    <string name="open_gallery">Pick from gallery</string>
+    <string name="camera_error">Could not start the camera.</string>
+    <string name="capture">Take photo</string>
+    <string name="capture_failed">Could not take the photo. Try again.</string>
+    <string name="flash_on">Flash on</string>
+    <string name="flash_off">Flash off</string>
+    <string name="gallery">Gallery</string>
+
+    <string name="back">Back</string>
+    <string name="detecting">Looking for plates…</string>
+    <string name="detection_unavailable">Automatic detection is not available in this development build. Mark the plates manually.</string>
+    <string name="detection_failed">Automatic detection failed. Mark the plates manually.</string>
+    <string name="detection_none">No plates found. Add a mask manually if needed.</string>
+    <plurals name="detection_found">
+        <item quantity="one">%1$d plate hidden.</item>
+        <item quantity="other">%1$d plates hidden.</item>
+    </plurals>
+    <string name="image_load_failed">Could not open this image.</string>
+
+    <string name="add_mask">Add mask</string>
+    <string name="delete_mask">Delete mask</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="compare_original">Hold to see original</string>
+    <string name="rotation">Rotation</string>
+    <string name="style_solid">Solid</string>
+    <string name="style_pixelate">Pixelate</string>
+    <string name="style_blur">Blur</string>
+
+    <string name="review_warning">Check that every plate is hidden.</string>
+    <string name="save">Save</string>
+    <string name="share">Share</string>
+    <string name="new_photo">New photo</string>
+    <string name="exporting">Exporting…</string>
+    <string name="saved">Saved to gallery.</string>
+    <string name="export_failed">Could not export the image.</string>
+    <string name="share_chooser">Share photo</string>
+    <string name="resolution_reduced">Image reduced to %1$d px on the longer side.</string>
+    <string name="storage_permission_needed">Storage permission is needed to save on this Android version.</string>
+
+    <string name="no_masks_title">No plates hidden</string>
+    <string name="no_masks_body">This photo has no masks. Export anyway?</string>
+    <string name="export_anyway">Export anyway</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="settings">Settings</string>
+    <string name="settings_default_style">Default mask style</string>
+    <string name="settings_export_size">Export size</string>
+    <string name="export_compact">Compact (up to 2048 px)</string>
+    <string name="export_standard">Standard (up to 4096 px)</string>
+    <string name="export_original">Original (when memory allows)</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">%1$s follows your system language.</string>
+    <string name="settings_language_open">Change app language</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="privacy_body">Photos are processed only on this device. %1$s has no account, uploads no images and does not ask for your location. Captures stay in the app\'s private storage and are deleted after use.</string>
+    <string name="privacy_assistive">Automatic detection is an aid, not a guarantee. Always check that every plate is hidden before sharing.</string>
+    <string name="settings_about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_model_none">Plate detection model: not included in this build.</string>
+    <string name="about_model">Plate detection model: %1$s</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="licenses_body">AndroidX (Core, Activity, Lifecycle, Navigation, Compose, CameraX, ExifInterface, DataStore), Kotlin and kotlinx.coroutines, LiteRT — Apache License 2.0. Plate detector: YOLOX architecture (Megvii, Apache License 2.0), trained on Open Images V7 (annotations CC BY 4.0, images CC BY 2.0).</string>
+    <string name="discard_title">Discard this photo?</string>
+    <string name="discard_body">It hasn\'t been saved or shared since your last change. If you leave, it will be deleted.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="dismiss">Dismiss</string>
+
+    <string name="close">Close</string>
+    <string name="listings_title">My listings</string>
+    <string name="new_listing">New listing</string>
+    <string name="listings_empty_title">Create your first listing</string>
+    <string name="listings_empty_body">Take or import photos, hide plates automatically and get images and text ready to post.</string>
+    <string name="listing_untitled">Untitled listing</string>
+    <string name="listing_options">Listing options</string>
+    <string name="delete_listing">Delete listing</string>
+    <string name="delete_listing_title">Delete this listing?</string>
+    <string name="delete_listing_body">Its photos, masks and details will be erased from this device.</string>
+    <string name="delete">Delete</string>
+    <string name="quick_blur">Hide plates in one photo</string>
+    <string name="photos_title">Photos</string>
+    <string name="cover">Cover</string>
+    <string name="make_cover">Set as cover</string>
+    <string name="move_earlier">Move earlier</string>
+    <string name="move_later">Move later</string>
+    <string name="delete_photo">Delete photo</string>
+    <string name="photo_options">Photo options</string>
+    <string name="camera">Camera</string>
+    <string name="continue_action">Continue</string>
+    <string name="photos_full">This listing already has %1$d photos.</string>
+    <string name="import_failed_some">Some photos could not be imported.</string>
+    <string name="done_count">Done (%1$d)</string>
+    <plurals name="photo_count"><item quantity="one">%1$d photo</item><item quantity="other">%1$d photos</item></plurals>
+    <string name="photos_full_short">Photo limit reached.</string>
+    <string name="just_now">just now</string>
+    <string name="done">Done</string>
+    <string name="review_title">Check plates</string>
+    <string name="review_hint">Tap a photo to check or adjust its masks.</string>
+    <string name="status_analyzing">Analyzing…</string>
+    <string name="status_none">No plates found</string>
+    <string name="status_manual">Check manually</string>
+    <string name="status_failed">Detection failed</string>
+    <string name="status_reviewed">Checked</string>
+    <string name="analyzing_progress">Looking for plates… %1$d/%2$d</string>
+    <plurals name="masks_count"><item quantity="one">%1$d plate hidden</item><item quantity="other">%1$d plates hidden</item></plurals>
+    <string name="details_title">Vehicle details</string>
+    <string name="vehicle_type">Type</string>
+    <string name="type_car">Car</string>
+    <string name="type_motorcycle">Motorcycle</string>
+    <string name="type_truck">Truck</string>
+    <string name="type_van">Van / utility</string>
+    <string name="field_make">Make</string>
+    <string name="field_model">Model</string>
+    <string name="field_version">Version / trim</string>
+    <string name="field_year">Year</string>
+    <string name="field_mileage">Mileage</string>
+    <string name="field_price">Price</string>
+    <string name="field_city">City</string>
+    <string name="field_contact">Phone / WhatsApp</string>
+    <string name="field_notes">Notes</string>
+    <string name="highlights">Highlights</string>
+    <string name="add_highlight">Add highlight</string>
+    <string name="add">Add</string>
+    <string name="required">Required</string>
+    <string name="year_invalid">Enter a year between %1$d and %2$d</string>
+    <string name="currency">Currency</string>
+    <string name="details_hint">Only the price is required. Everything else is optional.</string>
+    <string name="remove_highlight">Remove %1$s</string>
+    <string name="settings_distance_unit">Distance unit</string>
+    <string name="unit_km">Kilometers (km)</string>
+    <string name="unit_mi">Miles (mi)</string>
+    <string-array name="highlights_car">
+        <item>One owner</item>
+        <item>Full service history</item>
+        <item>Air conditioning</item>
+        <item>Automatic transmission</item>
+        <item>Power steering</item>
+        <item>Multimedia system</item>
+        <item>New tires</item>
+        <item>Accepts trade-in</item>
+        <item>Financing available</item>
+    </string-array>
+    <string-array name="highlights_motorcycle">
+        <item>One owner</item>
+        <item>Full service history</item>
+        <item>ABS brakes</item>
+        <item>Electric start</item>
+        <item>Low mileage</item>
+        <item>New tires</item>
+        <item>Accepts trade-in</item>
+        <item>Financing available</item>
+    </string-array>
+    <string-array name="highlights_truck">
+        <item>Full service history</item>
+        <item>Good tires</item>
+        <item>Box body</item>
+        <item>Refrigerated</item>
+        <item>Ready to work</item>
+        <item>Accepts trade-in</item>
+        <item>Financing available</item>
+    </string-array>
+    <string-array name="highlights_van">
+        <item>Full service history</item>
+        <item>Air conditioning</item>
+        <item>Extra seats</item>
+        <item>Cargo version</item>
+        <item>New tires</item>
+        <item>Accepts trade-in</item>
+        <item>Financing available</item>
+    </string-array>
+    <string name="template_classic">Classic</string>
+    <string name="template_price_tag">Price tag</string>
+    <string name="template_collage">Collage</string>
+    <string name="template_spec_sheet">Spec sheet</string>
+    <string name="template_highlights">Highlights</string>
+    <string name="template_minimal">Minimal</string>
+    <string name="compose_title">Choose a look</string>
+    <string name="template">Template</string>
+    <string name="color">Color</string>
+    <string name="formats">Formats</string>
+    <string name="contact_short">Contact</string>
+    <string name="format_required">Choose at least one format.</string>
+    <string name="color_option">Color %1$d</string>
+    <string name="adtext_title">Ad text</string>
+    <string name="adtext_language">Text language</string>
+    <string name="adtext_language_note">Highlights and notes stay as you typed them.</string>
+    <string name="adtext_field_title">Title</string>
+    <string name="adtext_field_body">Description</string>
+    <string name="adtext_copy_title">Copy title</string>
+    <string name="adtext_copy_body">Copy description</string>
+    <string name="adtext_copy_all">Copy all</string>
+    <string name="adtext_copied">Copied</string>
+    <string name="adtext_edited">Edited by you. Changes to the vehicle details won\'t update it.</string>
+    <string name="adtext_restore">Rebuild from details</string>
+    <string name="adtext_replace_title">Replace your edited text?</string>
+    <string name="adtext_replace_body">The text will be rebuilt from the vehicle details and your edits will be lost.</string>
+    <string name="adtext_replace_confirm">Replace</string>
+    <string name="copy_for_sale">%1$s for sale</string>
+    <string name="copy_price">Price: %1$s</string>
+    <string name="copy_year">Year: %1$s</string>
+    <string name="copy_mileage">Mileage: %1$s</string>
+    <string name="copy_city">Location: %1$s</string>
+    <string name="copy_contact">Contact: %1$s</string>
+    <string name="copy_highlights">Highlights:</string>
+    <string name="export_title">Export ad</string>
+    <string name="export_done">Finish</string>
+    <string name="export_generating">Creating images… %1$d of %2$d</string>
+    <string name="export_images">Images</string>
+    <string name="export_edit_text">Edit text</string>
+    <string name="export_share_note">When you share, the ad text goes along and is also copied, so you can paste it into the description.</string>
+    <string name="export_save_all">Save to gallery</string>
+    <string name="export_package_failed">Could not create the ad images.</string>
+    <string name="export_share_chooser">Share ad</string>
+    <plurals name="export_include_photos"><item quantity="one">Include the ad photo (plate hidden)</item><item quantity="other">Include the %1$d ad photos (plates hidden)</item></plurals>
+    <plurals name="export_share_all"><item quantity="one">Share %1$d image</item><item quantity="other">Share %1$d images</item></plurals>
+    <plurals name="export_saved"><item quantity="one">%1$d image saved to the gallery.</item><item quantity="other">%1$d images saved to the gallery.</item></plurals>
+    <string name="export_saved_all">Saved to gallery</string>
+    <string name="create_listing">Create ad</string>
+    <string name="create_listing_body">Photos with hidden plates, Stories and ad text, ready in minutes.</string>
+    <string name="app_slogan">Shoot. Create. List.</string>
+    <string name="template_impact">Impact</string>
+    <string name="template_mosaic">Mosaic</string>
+    <string name="template_editorial">Editorial</string>
+    <string name="export_photos_only_note">Clean photos, plates hidden, numbered in order. Pick them in the marketplace app of your choice.</string>
+    <string name="export_make_full_ad">Create a full ad with these photos</string>
+    <string name="shortcut_story">Story</string>
+    <string name="shortcut_story_body">9:16 art with photos and price</string>
+    <string name="shortcut_photos">Marketplace photos</string>
+    <string name="shortcut_photos_body">Clean photos, plates hidden</string>
+    <string name="step_counter">Step %1$d of %2$d</string>
+    <string name="step_next">Next</string>
+    <string name="step_skip">Skip</string>
+    <string name="step_back">Back</string>
+    <string name="step_finish">Choose the look</string>
+    <string name="step_optional">Optional</string>
+    <string name="step_required">Required</string>
+    <string name="step_why">Why it matters</string>
+    <string name="step_preview">How it shows in your ad</string>
+    <string name="step_go_to">Go to step %1$d: %2$s</string>
+    <string name="step_type_short">Type</string>
+    <string name="step_type_title">What are you selling?</string>
+    <string name="step_type_why">It sets the suggested highlights and how the ad describes the vehicle.</string>
+    <string name="step_model_short">Model</string>
+    <string name="step_model_title">Make, model and trim</string>
+    <string name="step_model_why">This becomes the ad title. Buyers search by make and model first, so write it as it appears on the registration.</string>
+    <string name="step_usage_short">Year &amp; mileage</string>
+    <string name="step_usage_title">Year and mileage</string>
+    <string name="step_usage_why">These are the filters buyers use most. Ads without them show up less and get the same questions over and over.</string>
+    <string name="step_price_short">Price</string>
+    <string name="step_price_title">What is the price?</string>
+    <string name="step_price_why">A visible price attracts serious buyers and stands out in the images. It is the only required field.</string>
+    <string name="step_highlights_short">Highlights</string>
+    <string name="step_highlights_title">What stands out?</string>
+    <string name="step_highlights_why">Pick 3 to 5 differentiators. They appear in the images and the text, and set your ad apart from similar ones.</string>
+    <string name="step_contact_short">Location &amp; contact</string>
+    <string name="step_contact_title">Where and how to reach you</string>
+    <string name="step_contact_why">The city brings nearby buyers. Phone and notes are optional and only appear if you fill them in.</string>
+    <string name="step_price_needed">Enter the price to continue.</string>
+    <string name="field_state">State</string>
+    <string name="city_pick_state_first">Choose the state to see its cities</string>
+    <string name="city_free_text">Not on the list? You can type the name.</string>
+    <string name="city_no_match">No city found with that name in this state.</string>
+    <string name="angle_engine">Engine</string>
+    <string name="angle_engine_tip">Clean engine, shot from above.</string>
+    <string name="angle_cargo">Cargo area</string>
+    <string name="angle_cargo_tip">Rear doors open, showing the cargo space.</string>
+    <string name="angle_details">Details &amp; tires</string>
+    <string name="angle_details_tip">Tires, wheels and anything that adds value — or wear you should disclose.</string>
+    <string name="notes_title">Photo highlights</string>
+    <string name="notes_help">Tap the spot you want to highlight and write the spec. It\'s optional.</string>
+    <string name="notes_why">Highlights show what a photo alone doesn\'t tell: engine, service history, new tires.</string>
+    <string name="notes_edit_title">Highlight</string>
+    <string name="notes_field">Highlight text</string>
+    <string name="notes_example">E.g. %1$s</string>
+    <string name="notes_suggestions">From what you already filled in</string>
+    <string name="notes_limit">Up to %1$d highlights per photo.</string>
+    <string name="photo_notes_menu">Highlights on photo</string>
+    <string name="export_show_notes">Show highlights on photos</string>
+    <string name="note_example_engine">1.0 turbo engine, 116 hp</string>
+    <string name="note_example_dashboard">Dealer service history</string>
+    <string name="note_example_details">New tires</string>
+    <string name="note_example_interior">Leather seats</string>
+    <string name="note_example_trunk">470 L trunk</string>
+    <string name="note_example_cargo">12 m³ cargo box</string>
+    <string name="note_example_default">LED headlights</string>
+    <string name="photos_limit">%1$d to %2$d photos per ad.</string>
+    <plurals name="photos_need_more"><item quantity="one">Add %1$d more photo to continue</item><item quantity="other">Add %1$d more photos to continue</item></plurals>
+    <plurals name="photo_notes_count"><item quantity="one">%1$d highlight</item><item quantity="other">%1$d highlights</item></plurals>
+    <string name="guide_title">Guided capture</string>
+    <string name="guide_progress">%1$d of %2$d photos</string>
+    <string name="guide_shoot">Take photo</string>
+    <string name="guide_retake">Retake photo</string>
+    <string name="guide_skip">Skip this angle</string>
+    <string name="guide_done_title">Recommended photos done</string>
+    <string name="guide_done_body">Add other angles only if they help — too many photos clutter the ad.</string>
+    <string name="guide_route">Recommended photos</string>
+    <string name="guide_optional">Other angles (optional)</string>
+    <string name="guide_skipped">Skipped</string>
+    <string name="guide_done_badge">Done</string>
+    <string name="guide_your_photos">Ad photos</string>
+    <string name="guide_why">These 6 shots show the whole vehicle without cluttering the ad: the diagonals show front or rear plus the side at once.</string>
+    <string name="guide_extra">Extra photo</string>
+    <string name="cover_section">Ad cover</string>
+    <string name="cover_photo">Photo</string>
+    <string name="cover_art">AdCar art</string>
+    <string name="cover_photo_hint">Tap the photo that will be the cover.</string>
+    <string name="cover_art_info">Include price and details</string>
+    <string name="cover_art_photos_only">Photos only</string>
+    <string name="cover_art_hint">The art goes in as the first image; the photos stay clean.</string>
+</resources>
