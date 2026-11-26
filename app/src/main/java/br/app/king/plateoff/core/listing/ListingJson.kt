@@ -23,6 +23,7 @@ object ListingJson {
         l.coverPhotoId?.let { put("coverPhotoId", it) }
         put("coverMode", l.coverMode.name)
         put("coverArtInfo", l.coverArtInfo)
+        put("autoEnhance", l.autoEnhance)
         if (l.skippedAngles.isNotEmpty()) put("skippedAngles", JSONArray(l.skippedAngles))
         l.adLanguage?.let { put("adLanguage", it) }
         l.adTitle?.let { put("adTitle", it) }
@@ -122,6 +123,7 @@ object ListingJson {
             coverPhotoId = o.optString("coverPhotoId").ifBlank { null },
             coverMode = enumOr(o.optString("coverMode"), CoverMode.PHOTO),
             coverArtInfo = o.optBoolean("coverArtInfo", true),
+            autoEnhance = o.optBoolean("autoEnhance", true),
             skippedAngles = o.optJSONArray("skippedAngles")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
             adTitle = if (o.has("adTitle") && !o.isNull("adTitle")) o.getString("adTitle") else null,
             adBody = if (o.has("adBody") && !o.isNull("adBody")) o.getString("adBody") else null,

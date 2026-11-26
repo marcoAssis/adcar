@@ -71,6 +71,8 @@ data class ExportState(
     val showNotes: Boolean = true,
     val coverMode: CoverMode = CoverMode.PHOTO,
     val coverArtInfo: Boolean = true,
+    /** Ajuste automático de luz e cor (vale para fotos, capa e artes). */
+    val autoEnhance: Boolean = true,
     /** Foto que é a capa (1ª do anúncio). */
     val coverPhotoId: String? = null,
     /** Fotos que não puderam ser lidas (arquivo corrompido) e ficaram fora do pacote. */
@@ -131,6 +133,12 @@ class ExportViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
 
     fun setCoverArtInfo(withInfo: Boolean) = changeListing { it.copy(coverArtInfo = withInfo) }
 
+    fun setAutoEnhance(on: Boolean) {
+        if (_state.value.autoEnhance == on) return
+        _state.update { it.copy(autoEnhance = on) }
+        changeListing { it.copy(autoEnhance = on) }
+    }
+
     fun setCoverPhoto(photoId: String) {
         if (_state.value.coverPhotoId == photoId) return
         regenerate { repository.setCover(listingId, photoId) }
@@ -167,7 +175,7 @@ class ExportViewModel(app: Application, savedState: SavedStateHandle) : AndroidV
         _state.update {
             it.copy(
                 loading = false, total = formats.size + coverCount + listing.photos.size, photoCount = listing.photos.size,
-                coverMode = listing.coverMode, coverArtInfo = listing.coverArtInfo, coverPhotoId = listing.cover?.id, unreadablePhotos = 0,
+                coverMode = listing.coverMode, coverArtInfo = listing.coverArtInfo, autoEnhance = listing.autoEnhance, coverPhotoId = listing.cover?.id, unreadablePhotos = 0,
                 hasNotes = listing.photos.any { p -> p.notes.isNotEmpty() },
                 text = if (photosOnly) AdCopy("", "") else AdCopyResources.current(app, listing), photosOnly = photosOnly,
             )

@@ -284,6 +284,8 @@
     <string name="notes_suggestions">From what you already filled in</string>
     <string name="notes_limit">Up to %1$d highlights per photo.</string>
     <string name="photo_notes_menu">Highlights on photo</string>
+    <string name="export_auto_enhance">Automatic light and color adjustment</string>
+    <string name="export_auto_enhance_hint">Subtly corrects exposure and color. Scratches and details stay visible.</string>
     <string name="export_show_notes">Show highlights on photos</string>
     <string name="note_example_engine">1.0 turbo engine, 116 hp</string>
     <string name="note_example_dashboard">Dealer service history</string>

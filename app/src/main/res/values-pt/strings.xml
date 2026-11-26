@@ -285,6 +285,8 @@
     <string name="notes_suggestions">Do que você já preencheu</string>
     <string name="notes_limit">Até %1$d destaques por foto.</string>
     <string name="photo_notes_menu">Destaques na foto</string>
+    <string name="export_auto_enhance">Ajuste automático de luz e cor</string>
+    <string name="export_auto_enhance_hint">Corrige exposição e tom de leve. Riscos e detalhes continuam visíveis.</string>
     <string name="export_show_notes">Mostrar destaques nas fotos</string>
     <string name="note_example_engine">Motor 1.0 turbo, 116 cv</string>
     <string name="note_example_dashboard">Revisões na concessionária</string>

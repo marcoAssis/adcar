@@ -47,10 +47,15 @@ def load_rgb(path: str) -> np.ndarray:
             if _SRGB is None:
                 _SRGB = ImageCms.createProfile("sRGB")
             im = ImageOps.exif_transpose(im)
-            src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
-            converted = ImageCms.profileToProfile(im.convert("RGB") if im.mode not in ("RGB", "CMYK") else im,
-                                                  src, _SRGB, outputMode="RGB")
-            return np.asarray(converted, dtype=np.uint8).copy()
+            try:
+                src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+                converted = ImageCms.profileToProfile(im.convert("RGB") if im.mode not in ("RGB", "CMYK") else im,
+                                                      src, _SRGB, outputMode="RGB")
+                return np.asarray(converted, dtype=np.uint8).copy()
+            except (ImageCms.PyCMSError, OSError, ValueError):
+                # Perfil inválido ou incompatível com a imagem (ex.: perfil CMYK/cinza num JPEG RGB): o Android
+                # descarta o perfil e decodifica como sRGB — fazemos igual.
+                pass
     img = cv2.imread(path, cv2.IMREAD_COLOR)  # aplica EXIF
     if img is None:
         raise IOError(f"falha ao ler {path}")

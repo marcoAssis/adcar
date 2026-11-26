@@ -155,6 +155,17 @@ fun ExportScreen(onBack: () -> Unit, onEditText: () -> Unit, onMakeFullAd: () ->
                         }
                     }
                 }
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 12.dp)
+                        .toggleable(value = state.autoEnhance, role = Role.Switch, enabled = !state.generating, onValueChange = vm::setAutoEnhance),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(stringResource(R.string.export_auto_enhance), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
+                        Text(stringResource(R.string.export_auto_enhance_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = state.autoEnhance, onCheckedChange = null, enabled = !state.generating)
+                }
                 if (state.hasNotes) {
                     Row(
                         Modifier.fillMaxWidth().padding(top = 12.dp)

@@ -95,6 +95,8 @@ data class Listing(
     val coverMode: CoverMode = CoverMode.PHOTO,
     /** Na capa em arte: incluir título, preço e dados (senão, só as fotos). */
     val coverArtInfo: Boolean = true,
+    /** Ajuste automático sutil de luz e cor nas imagens exportadas (padrão: ligado). */
+    val autoEnhance: Boolean = true,
 ) {
     val cover get() = photos.firstOrNull { it.id == coverPhotoId } ?: photos.firstOrNull()
 }

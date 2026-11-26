@@ -283,6 +283,8 @@
     <string name="notes_suggestions">De lo que ya completaste</string>
     <string name="notes_limit">Hasta %1$d destacados por foto.</string>
     <string name="photo_notes_menu">Destacados en la foto</string>
+    <string name="export_auto_enhance">Ajuste automático de luz y color</string>
+    <string name="export_auto_enhance_hint">Corrige la exposición y el tono de forma sutil. Rayones y detalles siguen visibles.</string>
     <string name="export_show_notes">Mostrar destacados en las fotos</string>
     <string name="note_example_engine">Motor 1.0 turbo, 116 CV</string>
     <string name="note_example_dashboard">Mantenimientos en concesionario</string>
