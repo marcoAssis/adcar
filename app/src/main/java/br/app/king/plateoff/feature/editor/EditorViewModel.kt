@@ -8,6 +8,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import br.app.king.plateoff.core.detection.DetectionMasks
 import br.app.king.plateoff.core.detection.DetectionResult
+import br.app.king.plateoff.core.detection.DetectionReview
+import br.app.king.plateoff.core.detection.PhotoCheck
 import br.app.king.plateoff.core.detection.PlateDetector
 import br.app.king.plateoff.core.detection.PlateDetectors
 import br.app.king.plateoff.core.geometry.MaskCodec
@@ -66,6 +68,10 @@ data class EditorUiState(
     val exportedMasks: List<PlateMask>? = null,
     /** Editando uma foto de anúncio: máscaras salvas automaticamente no rascunho, sem exportar daqui. */
     val listingMode: Boolean = false,
+    /** A detecção pediu conferência ([DetectionReview]). */
+    val check: PhotoCheck? = null,
+    /** Possíveis placas não ocultadas automaticamente; "Ocultar" as transforma em máscaras. */
+    val suspects: List<PlateMask> = emptyList(),
 ) {
     val selected get() = masks.firstOrNull { it.id == selectedId }
 
@@ -156,7 +162,10 @@ class EditorViewModel(
                 PhotoStatus.DETECTION_FAILED -> DetectionStatus.Failed
                 else -> DetectionStatus.Restored
             }
-            _state.update { it.copy(detection = status) }
+            // Conferência pedida: aparece até a foto ser conferida; possíveis placas, enquanto não forem decididas.
+            _state.update {
+                it.copy(detection = status, suspects = photo.suspects, check = photo.check?.takeIf { _ -> !photo.reviewed || photo.suspects.isNotEmpty() })
+            }
         }
         val file = source ?: run { _state.update { it.copy(loadFailed = true) }; return }
         val loaded = runCatching { withContext(Dispatchers.IO) { ImageLoader.load(file, PREVIEW_MAX_SIDE) } }.getOrNull()
@@ -186,7 +195,10 @@ class EditorViewModel(
             is DetectionResult.Success -> {
                 val masks = DetectionMasks.from(result.plates, bitmap.width, bitmap.height, _state.value.defaultStyle)
                 setMasks(_state.value.masks + masks, recordUndo = false)
-                _state.update { it.copy(detection = DetectionStatus.Found(masks.size)) }
+                val suspects = DetectionMasks.from(result.suspects, bitmap.width, bitmap.height, _state.value.defaultStyle)
+                _state.update {
+                    it.copy(detection = DetectionStatus.Found(masks.size), suspects = suspects, check = DetectionReview.check(result.plates, result.suspects, null))
+                }
             }
             DetectionResult.ModelUnavailable -> _state.update { it.copy(detection = DetectionStatus.Unavailable) }
             is DetectionResult.Failure -> _state.update { it.copy(detection = DetectionStatus.Failed) }
@@ -194,6 +206,17 @@ class EditorViewModel(
     }
 
     fun select(id: String?) = _state.update { it.copy(selectedId = id) }
+
+    /** Oculta as possíveis placas (vira máscara comum, editável e desfazível). */
+    fun hideSuspects() {
+        val s = _state.value.suspects
+        if (s.isEmpty()) return
+        setMasks(_state.value.masks + s)
+        _state.update { it.copy(suspects = emptyList(), check = null) }
+        val id = listingId ?: return
+        val pid = photoId ?: return
+        viewModelScope.launch(Dispatchers.IO) { listings.updatePhoto(id, pid) { it.copy(suspects = emptyList(), check = null) } }
+    }
 
     fun addMask() {
         val img = _state.value.original ?: return
@@ -319,7 +342,11 @@ class EditorViewModel(
     private fun persist(masks: List<PlateMask>, reviewed: Boolean) {
         val id = listingId ?: return
         val pid = photoId ?: return
-        listings.updatePhoto(id, pid) { it.copy(masks = masks, reviewed = it.reviewed || reviewed) }
+        listings.updatePhoto(id, pid) {
+            // Conferida = o usuário viu as possíveis placas e decidiu (as não ocultadas não eram placa).
+            if (reviewed) it.copy(masks = masks, reviewed = true, suspects = emptyList(), check = null)
+            else it.copy(masks = masks)
+        }
     }
 
     override fun onCleared() {

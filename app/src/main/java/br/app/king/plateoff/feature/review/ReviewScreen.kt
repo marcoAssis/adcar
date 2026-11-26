@@ -50,6 +50,7 @@ import br.app.king.plateoff.core.listing.ListingGoal
 import br.app.king.plateoff.core.image.MaskedThumbnail
 import br.app.king.plateoff.core.listing.ListingPhoto
 import br.app.king.plateoff.core.listing.PhotoStatus
+import br.app.king.plateoff.core.detection.PhotoCheck
 
 @Composable
 fun ReviewScreen(onBack: () -> Unit, onEditPhoto: (String) -> Unit, onContinue: ((ListingGoal) -> Unit)?) {
@@ -74,6 +75,21 @@ fun ReviewScreen(onBack: () -> Unit, onEditPhoto: (String) -> Unit, onContinue: 
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Text(stringResource(R.string.analyzing_progress, p.done, p.total), style = MaterialTheme.typography.bodyMedium)
                 LinearProgressIndicator(progress = { if (p.total == 0) 0f else p.done / p.total.toFloat() }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+            }
+        }
+        val attention = photos.count { it.needsAttention }
+        if (attention > 0 && progress == null) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+                    .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium).padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Outlined.ErrorOutline, null, tint = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.size(20.dp))
+                Text(
+                    pluralStringResource(R.plurals.review_attention, attention, attention),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
             }
         }
         Text(
@@ -115,9 +131,12 @@ private fun ReviewTile(vm: ReviewViewModel, photo: ListingPhoto, onClick: () -> 
                 }
             }
         }
-        val needsAttention = !photo.reviewed && photo.status in setOf(PhotoStatus.DETECTION_UNAVAILABLE, PhotoStatus.DETECTION_FAILED)
+        val needsAttention = photo.needsAttention
         val label = when {
             photo.status == PhotoStatus.PENDING -> stringResource(R.string.status_analyzing)
+            needsAttention && photo.check == PhotoCheck.POSSIBLE_PLATE -> stringResource(R.string.status_check_possible)
+            needsAttention && photo.check == PhotoCheck.NO_PLATE_EXTERIOR -> stringResource(R.string.status_check_none)
+            needsAttention && photo.check == PhotoCheck.LOW_CONFIDENCE -> stringResource(R.string.status_check_low)
             photo.masks.isNotEmpty() -> pluralStringResource(R.plurals.masks_count, photo.masks.size, photo.masks.size)
             photo.status == PhotoStatus.DETECTION_UNAVAILABLE -> stringResource(R.string.status_manual)
             photo.status == PhotoStatus.DETECTION_FAILED -> stringResource(R.string.status_failed)

@@ -320,4 +320,18 @@
     <string name="cover_art_photos_only">Só fotos</string>
     <string name="cover_art_hint">A arte entra como 1ª imagem; as fotos continuam limpas.</string>
     <plurals name="export_unreadable"><item quantity="one">%1$d foto não pôde ser lida e ficou de fora.</item><item quantity="many">%1$d fotos não puderam ser lidas e ficaram de fora.</item><item quantity="other">%1$d fotos não puderam ser lidas e ficaram de fora.</item></plurals>
+    <string name="status_check_possible">Possível placa: confira</string>
+    <string name="status_check_none">Nenhuma placa achada: confira</string>
+    <string name="status_check_low">Confira a máscara</string>
+    <plurals name="review_attention">
+        <item quantity="one">%d foto para conferir: o app pode ter deixado passar uma placa.</item>
+        <item quantity="other">%d fotos para conferir: o app pode ter deixado passar uma placa.</item>
+    </plurals>
+    <plurals name="detection_check_possible">
+        <item quantity="one">O app achou %d possível placa que não ocultou sozinho. Confira e oculte se for placa.</item>
+        <item quantity="other">O app achou %d possíveis placas que não ocultou sozinho. Confira e oculte se forem placas.</item>
+    </plurals>
+    <string name="detection_check_none">Nenhuma placa encontrada nesta foto de frente/traseira. Confira se não ficou alguma visível.</string>
+    <string name="detection_check_low">Placa ocultada com pouca certeza. Confira se a máscara cobre a placa inteira.</string>
+    <string name="hide_suspects">Ocultar</string>
 </resources>

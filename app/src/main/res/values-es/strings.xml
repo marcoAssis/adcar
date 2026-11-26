@@ -318,4 +318,18 @@
     <string name="cover_art_photos_only">Solo fotos</string>
     <string name="cover_art_hint">El arte va como 1.ª imagen; las fotos siguen limpias.</string>
     <plurals name="export_unreadable"><item quantity="one">%1$d foto no se pudo leer y quedó fuera.</item><item quantity="many">%1$d fotos no se pudieron leer y quedaron fuera.</item><item quantity="other">%1$d fotos no se pudieron leer y quedaron fuera.</item></plurals>
+    <string name="status_check_possible">Posible matrícula: revisa</string>
+    <string name="status_check_none">Ninguna matrícula hallada: revisa</string>
+    <string name="status_check_low">Revisa la máscara</string>
+    <plurals name="review_attention">
+        <item quantity="one">%d foto para revisar: la app pudo pasar por alto una matrícula.</item>
+        <item quantity="other">%d fotos para revisar: la app pudo pasar por alto una matrícula.</item>
+    </plurals>
+    <plurals name="detection_check_possible">
+        <item quantity="one">La app encontró %d posible matrícula que no ocultó sola. Revísala y ocúltala si es una matrícula.</item>
+        <item quantity="other">La app encontró %d posibles matrículas que no ocultó sola. Revísalas y ocúltalas si son matrículas.</item>
+    </plurals>
+    <string name="detection_check_none">No se encontró ninguna matrícula en esta foto de frente/trasera. Revisa que no quede ninguna visible.</string>
+    <string name="detection_check_low">Matrícula ocultada con poca certeza. Revisa que la máscara cubra toda la matrícula.</string>
+    <string name="hide_suspects">Ocultar</string>
 </resources>

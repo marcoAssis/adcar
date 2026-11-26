@@ -92,6 +92,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.app.king.plateoff.core.detection.PhotoCheck
 import br.app.king.plateoff.R
 import br.app.king.plateoff.ui.theme.adCarChipColors
 import br.app.king.plateoff.core.geometry.MaskGeometry
@@ -173,7 +174,7 @@ fun EditorScreen(onClose: () -> Unit) {
                 TopBar(state, requestClose, vm::undo, vm::redo, onCompare = { showOriginal = it }, onNewPhoto = requestClose.takeUnless { state.listingMode })
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     ImageArea(state, showOriginal, vm, Modifier.fillMaxSize())
-                    StatusBanner(state, Modifier.align(Alignment.TopCenter))
+                    StatusBanner(state, vm::hideSuspects, Modifier.align(Alignment.TopCenter))
                 }
                 Column(Modifier.fillMaxWidth().heightIn(max = toolsMaxHeight).verticalScroll(rememberScrollState())) {
                     ToolBar(state, vm)
@@ -259,9 +260,13 @@ private fun TopBar(
 }
 
 @Composable
-private fun StatusBanner(state: EditorUiState, modifier: Modifier) {
+private fun StatusBanner(state: EditorUiState, onHideSuspects: () -> Unit, modifier: Modifier) {
     val text = when {
         state.loadFailed -> stringResource(R.string.image_load_failed)
+        state.check == PhotoCheck.POSSIBLE_PLATE && state.suspects.isNotEmpty() ->
+            pluralStringResource(R.plurals.detection_check_possible, state.suspects.size, state.suspects.size)
+        state.check == PhotoCheck.NO_PLATE_EXTERIOR -> stringResource(R.string.detection_check_none)
+        state.check == PhotoCheck.LOW_CONFIDENCE -> stringResource(R.string.detection_check_low)
         else -> when (val d = state.detection) {
             DetectionStatus.Running -> stringResource(R.string.detecting)
             DetectionStatus.Unavailable -> stringResource(R.string.detection_unavailable)
@@ -291,6 +296,9 @@ private fun StatusBanner(state: EditorUiState, modifier: Modifier) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(vertical = 4.dp),
         )
+        if (state.suspects.isNotEmpty()) {
+            TextButton(onClick = onHideSuspects) { Text(stringResource(R.string.hide_suspects)) }
+        }
         IconButton(onClick = { dismissedText = text }) {
             Icon(Icons.Outlined.Close, stringResource(R.string.dismiss), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -485,6 +493,17 @@ private fun ImageArea(state: EditorUiState, showOriginal: Boolean, vm: EditorVie
                 dstSize = IntSize((iw * fit.scale).roundToInt(), (ih * fit.scale).roundToInt()),
             )
             if (showOriginal) return@Canvas
+            // Possíveis placas: contorno tracejado âmbar sobre traço escuro (visível em fundo claro e escuro).
+            for (s in state.suspects) {
+                val pts = MaskGeometry.corners(s, iw, ih).map(fit::toScreen)
+                val path = Path().apply {
+                    moveTo(pts[0].x, pts[0].y)
+                    pts.drop(1).forEach { lineTo(it.x, it.y) }
+                    close()
+                }
+                drawPath(path, color = Color(0xCC141B26), style = Stroke(width = 4.dp.toPx()))
+                drawPath(path, color = Color(0xFFFFB020), style = Stroke(width = 2.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
+            }
             for (mask in state.masks) {
                 val pts = MaskGeometry.corners(mask, iw, ih).map(fit::toScreen)
                 val path = Path().apply {

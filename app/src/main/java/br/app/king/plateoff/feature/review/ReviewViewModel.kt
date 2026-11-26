@@ -6,6 +6,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import br.app.king.plateoff.core.detection.DetectionMasks
 import br.app.king.plateoff.core.detection.DetectionResult
+import br.app.king.plateoff.core.detection.DetectionReview
+import br.app.king.plateoff.core.detection.PhotoCheck
+import br.app.king.plateoff.core.geometry.PlateMask
+import br.app.king.plateoff.core.listing.PhotoAngle
 import br.app.king.plateoff.core.detection.PlateDetector
 import br.app.king.plateoff.core.detection.PlateDetectors
 import br.app.king.plateoff.core.image.ImageLoader
@@ -74,6 +78,8 @@ class ReviewViewModel(
                     withContext(Dispatchers.Default) {
                         val file = repository.photoFile(listingId, photo)
                         val loaded = runCatching { ImageLoader.load(file, PREVIEW_MAX_SIDE) }.getOrNull()
+                        var check: PhotoCheck? = null
+                        var suspects = emptyList<PlateMask>()
                         val (status, masks) = if (loaded == null) {
                             PhotoStatus.DETECTION_FAILED to emptyList()
                         } else {
@@ -83,6 +89,8 @@ class ReviewViewModel(
                             loaded.bitmap.recycle()
                             when (result) {
                                 is DetectionResult.Success -> {
+                                    check = DetectionReview.check(result.plates, result.suspects, PhotoAngle.byId(photo.angle))
+                                    suspects = DetectionMasks.from(result.suspects, w, h, style)
                                     val m = DetectionMasks.from(result.plates, w, h, style)
                                     (if (m.isEmpty()) PhotoStatus.NO_PLATES else PhotoStatus.PLATES_FOUND) to m
                                 }
@@ -92,7 +100,7 @@ class ReviewViewModel(
                         }
                         // Só preenche se a foto ainda está pendente: nunca sobrescreve máscaras feitas pelo usuário.
                         repository.updatePhoto(listingId, photo.id) {
-                            if (it.status != PhotoStatus.PENDING || it.reviewed) it else it.copy(status = status, masks = it.masks + masks)
+                            if (it.status != PhotoStatus.PENDING || it.reviewed) it else it.copy(status = status, masks = it.masks + masks, check = check, suspects = suspects)
                         }
                     }
                     _progress.value = DetectionProgress(i + 1, pending.size)

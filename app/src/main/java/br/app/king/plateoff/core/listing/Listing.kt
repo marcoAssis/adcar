@@ -1,5 +1,6 @@
 package br.app.king.plateoff.core.listing
 
+import br.app.king.plateoff.core.detection.PhotoCheck
 import br.app.king.plateoff.core.geometry.PlateMask
 
 enum class VehicleType { CAR, MOTORCYCLE, TRUCK, VAN }
@@ -58,7 +59,15 @@ data class ListingPhoto(
     val notes: List<PhotoNote> = emptyList(),
     /** Ângulo do roteiro que esta foto cumpre ([PhotoAngle.id]); null = foto livre/importada. */
     val angle: String? = null,
-)
+    /** A detecção pediu conferência humana (some quando o usuário confere a foto: [reviewed]). */
+    val check: PhotoCheck? = null,
+    /** "Possíveis placas" abaixo do limiar, já como máscaras expandidas: o usuário decide ocultar ou não. */
+    val suspects: List<PlateMask> = emptyList(),
+) {
+    /** Precisa de atenção na revisão: sem modelo, falha ou conferência pedida, e ainda não conferida. */
+    val needsAttention get() = !reviewed &&
+        (status == PhotoStatus.DETECTION_UNAVAILABLE || status == PhotoStatus.DETECTION_FAILED || check != null)
+}
 
 /**
  * Destaque marcado num ponto da foto: [x]/[y] normalizados (0..1) na imagem já orientada, como as máscaras.

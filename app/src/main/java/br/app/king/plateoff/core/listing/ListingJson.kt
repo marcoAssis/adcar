@@ -1,5 +1,6 @@
 package br.app.king.plateoff.core.listing
 
+import br.app.king.plateoff.core.detection.PhotoCheck
 import br.app.king.plateoff.core.geometry.MaskCodec
 import org.json.JSONArray
 import org.json.JSONObject
@@ -54,6 +55,8 @@ object ListingJson {
                     put("status", p.status.name)
                     put("reviewed", p.reviewed)
                     p.angle?.let { put("angle", it) }
+                    p.check?.let { put("check", it.name) }
+                    if (p.suspects.isNotEmpty()) put("suspects", MaskCodec.encode(p.suspects))
                     if (p.notes.isNotEmpty()) put("notes", JSONArray().apply {
                         p.notes.forEach { n -> put(JSONObject().put("id", n.id).put("x", n.x.toDouble()).put("y", n.y.toDouble()).put("text", n.text)) }
                     })
@@ -93,6 +96,8 @@ object ListingJson {
                     status = enumOr(p.optString("status"), PhotoStatus.PENDING),
                     reviewed = p.optBoolean("reviewed", false),
                     angle = p.optString("angle").ifBlank { null },
+                    check = p.optString("check").ifBlank { null }?.let { c -> PhotoCheck.entries.firstOrNull { it.name == c } },
+                    suspects = MaskCodec.decode(p.optString("suspects")),
                     notes = p.optJSONArray("notes")?.let { na ->
                         (0 until na.length()).mapNotNull { j ->
                             val n = na.optJSONObject(j) ?: return@mapNotNull null

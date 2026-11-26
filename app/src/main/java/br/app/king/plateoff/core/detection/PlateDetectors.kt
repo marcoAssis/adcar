@@ -13,10 +13,8 @@ object PlateDetectors {
         val hasModel = runCatching { context.assets.list("models")?.contains("plate_detector.tflite") == true }.getOrDefault(false)
         if (!hasModel) return UnavailablePlateDetector
         return try {
-            LiteRtPlateDetector(
-                LiteRtPlateDetector.mapAsset(context, LiteRtPlateDetector.MODEL_ASSET),
-                DetectorConfig.parse(LiteRtPlateDetector.readAssetText(context, LiteRtPlateDetector.CONFIG_ASSET)),
-            )
+            val config = DetectorConfig.parse(LiteRtPlateDetector.readAssetText(context, LiteRtPlateDetector.CONFIG_ASSET))
+            TiledPlateDetector(LiteRtPlateDetector(LiteRtPlateDetector.mapAsset(context, LiteRtPlateDetector.MODEL_ASSET), config), config.nmsIou)
         } catch (e: Throwable) {
             FailedPlateDetector(e)
         }

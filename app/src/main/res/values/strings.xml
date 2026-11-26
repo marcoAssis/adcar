@@ -319,4 +319,18 @@
     <string name="cover_art_photos_only">Photos only</string>
     <string name="cover_art_hint">The art goes in as the first image; the photos stay clean.</string>
     <plurals name="export_unreadable"><item quantity="one">%1$d photo couldn\'t be read and was left out.</item><item quantity="other">%1$d photos couldn\'t be read and were left out.</item></plurals>
+    <string name="status_check_possible">Possible plate: check</string>
+    <string name="status_check_none">No plate found: check</string>
+    <string name="status_check_low">Check the mask</string>
+    <plurals name="review_attention">
+        <item quantity="one">%d photo needs checking: the app may have missed a plate.</item>
+        <item quantity="other">%d photos need checking: the app may have missed a plate.</item>
+    </plurals>
+    <plurals name="detection_check_possible">
+        <item quantity="one">The app found %d possible plate it did not hide on its own. Check it and hide it if it is a plate.</item>
+        <item quantity="other">The app found %d possible plates it did not hide on its own. Check them and hide them if they are plates.</item>
+    </plurals>
+    <string name="detection_check_none">No plate found in this front/rear photo. Check that no plate is visible.</string>
+    <string name="detection_check_low">Plate hidden with low certainty. Check that the mask covers the whole plate.</string>
+    <string name="hide_suspects">Hide</string>
 </resources>

@@ -27,7 +27,7 @@ class LiteRtPlateDetector(
     // Lock simples (não suspende): close() pode chegar enquanto uma inferência nativa ainda roda.
     private val lock = Any()
     private var closed = false
-    val inputSize: Int
+    override val inputSize: Int
     private val outputCount: Int
 
     init {
@@ -57,7 +57,10 @@ class LiteRtPlateDetector(
             outputBuffer.rewind()
             val raw = FloatArray(outputCount * DetectionPostprocess.FIELDS)
             outputBuffer.asFloatBuffer().get(raw)
-            DetectionResult.Success(DetectionPostprocess.decode(raw, letterbox, config.confThreshold, config.nmsIou))
+            // Decodifica abaixo do limiar para achar "possíveis placas"; só as acima do limiar viram máscara.
+            val all = DetectionPostprocess.decode(raw, letterbox, config.confThreshold * DetectionReview.SUSPECT_FACTOR, config.nmsIou)
+            val (plates, below) = all.partition { it.confidence >= config.confThreshold }
+            DetectionResult.Success(plates, DetectionReview.freeSuspects(plates, below))
         } catch (e: Exception) {
             DetectionResult.Failure(e)
         }
